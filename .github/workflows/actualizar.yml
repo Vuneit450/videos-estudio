@@ -1,0 +1,17 @@
+name: Actualizar dependencias
+# Revisa cada semana que el template siga válido con yt-dlp/wrangler
+# vigentes. Para actualizar tu copia desde el template original usa
+# «Sync fork» en GitHub o el botón Use this template en un repo nuevo;
+# tus datos viven en tu R2, no en el repo, así que no se pierden.
+on:
+  workflow_dispatch:
+  schedule: [{ cron: '23 6 * * 1' }]
+jobs:
+  revisar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: pip install -q -U yt-dlp && yt-dlp --version
+      - run: node scripts/validate-worker.mjs
