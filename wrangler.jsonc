@@ -1,0 +1,21 @@
+// Videos para estudiar — tu propia biblioteca.
+// Sin account_id: wrangler usa la cuenta de quien despliega.
+// Cambia GITHUB_OWNER/GITHUB_REPO por tu usuario y tu repo.
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "videos-estudio",
+  "main": "worker/index.js",
+  "compatibility_date": "2026-09-14",
+  "vars": {
+    "GITHUB_OWNER": "TU-USUARIO",
+    "GITHUB_REPO": "videos-estudio"
+  },
+  "r2_buckets": [
+    { "binding": "MEDIOS", "bucket_name": "videos-estudio-media" }
+  ],
+  "observability": { "enabled": true }
+  // Secretos (wrangler secret put, nunca en el repo):
+  //   ADMIN_KEY              llave de la cola y el borrado (la inventas tú)
+  //   GITHUB_DISPATCH_TOKEN  PAT fino, Actions lectura/escritura solo en
+  //                          tu repo; dispara el descargador al encolar.
+}

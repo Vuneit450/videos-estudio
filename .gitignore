@@ -1,0 +1,8 @@
+.dev.vars
+.wrangler/
+node_modules/
+*.cookies.txt
+cookies*.txt
+.env
+.env.*
+!.env.example

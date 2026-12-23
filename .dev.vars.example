@@ -1,0 +1,3 @@
+# Copia a .dev.vars solo para pruebas locales. Nunca subas .dev.vars.
+ADMIN_KEY=
+GITHUB_DISPATCH_TOKEN=

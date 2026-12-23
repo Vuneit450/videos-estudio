@@ -1,0 +1,1 @@
+{"name":"videos-estudio","private":true,"scripts":{"deploy":"npx wrangler@3.114.0 deploy","dev":"npx wrangler@3.114.0 dev --local","validate":"node scripts/validate-worker.mjs"},"type":"module"}
